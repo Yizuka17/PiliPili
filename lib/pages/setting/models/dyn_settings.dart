@@ -1,4 +1,4 @@
-import 'package:Pilipili/common/widgets/custom_icon.dart';
+import 'package:Pilipili/common/widgets/icon/custom_icons.dart';
 import 'package:Pilipili/models/common/dynamic/dynamics_type.dart';
 import 'package:Pilipili/models/dynamics/result.dart'
     show DynamicsDataModel, ItemModulesModel;

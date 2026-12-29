@@ -3,6 +3,7 @@ import 'package:Pilipili/common/sliver_single_child_delegate.dart';
 import 'package:Pilipili/common/widgets/flutter/refresh_indicator.dart';
 import 'package:Pilipili/common/widgets/loading_widget/http_error.dart';
 import 'package:Pilipili/common/widgets/sliver/sliver_pinned_header.dart';
+import 'package:Pilipili/common/widgets/view_sliver_safe_area.dart';
 import 'package:Pilipili/http/loading_state.dart';
 import 'package:Pilipili/models_new/space/space_fav/data.dart';
 import 'package:Pilipili/pages/member_favorite/controller.dart';
@@ -51,10 +52,7 @@ class _MemberFavoriteState extends State<MemberFavorite>
       child: CustomScrollView(
         physics: _FavScrollPhysics(controller: _controller),
         slivers: [
-          SliverPadding(
-            padding: EdgeInsets.only(
-              bottom: MediaQuery.viewPaddingOf(context).bottom + 100,
-            ),
+          ViewSliverSafeArea.bottom(
             sliver: Obx(
               () => _buildBody(theme, _controller.loadingState.value),
             ),

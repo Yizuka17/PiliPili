@@ -11,6 +11,7 @@ import 'package:Pilipili/pages/live_room/contribution_rank/controller.dart';
 import 'package:Pilipili/pages/member/widget/medal_widget.dart';
 import 'package:Pilipili/utils/color_utils.dart';
 import 'package:Pilipili/utils/extension/scroll_controller_ext.dart';
+import 'package:Pilipili/utils/extension/theme_ext.dart';
 import 'package:Pilipili/utils/utils.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:get/get.dart';
@@ -136,7 +137,7 @@ class _ContributionRankTypeState extends State<_ContributionRankType>
           controller: _controller.scrollController,
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
-            ViewSliverSafeArea(
+            ViewSliverSafeArea.all(
               sliver: Obx(
                 () => _buildBody(showScore, _controller.loadingState.value),
               ),
@@ -192,7 +193,7 @@ class _Item extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    late final colorScheme = ColorScheme.of(context);
+    final theme = Theme.of(context);
     Widget child = Text(item.name!);
     if (item.uinfoMedal case final uinfoMedal?) {
       try {
@@ -228,8 +229,11 @@ class _Item extends StatelessWidget {
                   textAlign: .center,
                   textScaler: .noScaling,
                   style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: ColourUtils.index2Color(index, colorScheme.outline),
+                    fontWeight: theme.bold,
+                    color: ColourUtils.index2Color(
+                      index,
+                      theme.colorScheme.outline,
+                    ),
                     fontSize: 16,
                     fontStyle: FontStyle.italic,
                   ),
@@ -246,7 +250,7 @@ class _Item extends StatelessWidget {
             if (showScore)
               Text(
                 item.score.toString(),
-                style: TextStyle(color: colorScheme.outline),
+                style: TextStyle(color: theme.colorScheme.outline),
               ),
           ],
         ),

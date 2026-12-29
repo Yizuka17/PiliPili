@@ -5,6 +5,7 @@ import 'package:Pilipili/common/widgets/image/network_img_layer.dart';
 import 'package:Pilipili/models/common/badge_type.dart';
 import 'package:Pilipili/models/dynamics/result.dart';
 import 'package:Pilipili/utils/extension/num_ext.dart';
+import 'package:Pilipili/utils/extension/theme_ext.dart';
 import 'package:material_ui/material_ui.dart';
 
 Widget liveRcmdPanel(
@@ -33,10 +34,9 @@ Widget liveRcmdPanel(
         Stack(
           clipBehavior: Clip.none,
           children: [
-            LayoutBuilder(
-              builder: (context, constraints) => NetworkImgLayer(
-                width: constraints.maxWidth,
-                height: constraints.maxWidth / Style.aspectRatio,
+            AspectRatio(
+              aspectRatio: Style.aspectRatio,
+              child: NetworkImgLayer.adaptive(
                 src: liveRcmd.cover,
                 quality: 40,
               ),
@@ -104,7 +104,7 @@ Widget liveRcmdPanel(
           Text(
             title,
             maxLines: isDetail ? null : 1,
-            style: const TextStyle(fontWeight: FontWeight.bold),
+            style: TextStyle(fontWeight: theme.bold),
             overflow: isDetail ? null : TextOverflow.ellipsis,
           ),
         const SizedBox(height: 2),

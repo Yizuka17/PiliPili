@@ -7,6 +7,7 @@ import 'package:Pilipili/common/widgets/scroll_physics.dart'
     show ReloadScrollPhysics;
 import 'package:Pilipili/common/widgets/sliver/sliver_pinned_header.dart';
 import 'package:Pilipili/common/widgets/video_card/video_card_h.dart';
+import 'package:Pilipili/common/widgets/view_sliver_safe_area.dart';
 import 'package:Pilipili/http/loading_state.dart';
 import 'package:Pilipili/models/common/enum_with_label.dart';
 import 'package:Pilipili/models/horizontal_video_model.dart';
@@ -67,10 +68,7 @@ abstract class BaseVideoWebState<
         child: CustomScrollView(
           physics: ReloadScrollPhysics(controller: controller),
           slivers: [
-            SliverPadding(
-              padding: .only(
-                bottom: MediaQuery.viewPaddingOf(context).bottom + 100,
-              ),
+            ViewSliverSafeArea.bottom(
               sliver: Obx(
                 () => buildBody(colorScheme, controller.loadingState.value),
               ),

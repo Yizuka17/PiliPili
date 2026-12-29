@@ -1,7 +1,7 @@
 diff --git a/lib/src/navigation_rail.dart b/lib/src/navigation_rail.dart
 --- a/lib/src/navigation_rail.dart
 +++ b/lib/src/navigation_rail.dart
-@@ -955,7 +955,9 @@
+@@ -970,7 +970,9 @@
      final Color effectiveSplashColor = primaryColorAlphaModified
          ? colors.primary
          : colors.primary.withOpacity(0.12);
@@ -11,4 +11,4 @@ diff --git a/lib/src/navigation_rail.dart b/lib/src/navigation_rail.dart
 +        : primaryColorAlphaModified
          ? colors.primary
          : colors.primary.withOpacity(0.04);
-     return Semantics(
+     return MergeSemantics(

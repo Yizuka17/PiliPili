@@ -4,6 +4,7 @@ import 'package:Pilipili/common/style.dart';
 import 'package:Pilipili/common/widgets/flutter/refresh_indicator.dart';
 import 'package:Pilipili/common/widgets/loading_widget/http_error.dart';
 import 'package:Pilipili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:Pilipili/common/widgets/view_sliver_safe_area.dart';
 import 'package:Pilipili/http/loading_state.dart';
 import 'package:Pilipili/models_new/live/live_follow/item.dart';
 import 'package:Pilipili/pages/live_follow/controller.dart';
@@ -24,7 +25,6 @@ class _LiveFollowPageState extends State<LiveFollowPage> {
 
   @override
   Widget build(BuildContext context) {
-    final padding = MediaQuery.viewPaddingOf(context);
     return SimpleScaffold(
       appBar: AppBar(
         title: Obx(
@@ -39,12 +39,9 @@ class _LiveFollowPageState extends State<LiveFollowPage> {
         child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
-            SliverPadding(
-              padding: EdgeInsets.only(
-                left: Style.safeSpace + padding.left,
-                right: Style.safeSpace + padding.right,
-                bottom: padding.bottom + 100,
-              ),
+            ViewSliverSafeArea.all(
+              minLeft: Style.safeSpace,
+              minRight: Style.safeSpace,
               sliver: Obx(() => _buildBody(_controller.loadingState.value)),
             ),
           ],

@@ -1,5 +1,5 @@
 // 内容
-import 'package:Pilipili/common/widgets/custom_icon.dart';
+import 'package:Pilipili/common/widgets/icon/custom_icons.dart';
 import 'package:Pilipili/common/widgets/image/network_img_layer.dart';
 import 'package:Pilipili/common/widgets/image_grid/image_grid_view.dart';
 import 'package:Pilipili/common/widgets/selection_text.dart';

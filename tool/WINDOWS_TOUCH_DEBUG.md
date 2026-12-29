@@ -1,8 +1,8 @@
 # Windows 触摸诊断版
 
-引擎：Flutter **3.49.0-0.2.pre**（beta），引擎 revision
-`774a76734848e38c908681d752e465b2a1595adb`，包含 Flutter #190029。
-项目的 `pubspec.yaml` 和 `.fvmrc` 都锁定该 SDK，CI 的 SDK 下载渠道同步为 beta。
+引擎：Flutter **3.50.4**（stable），引擎 revision
+`9cd60c2018612c4602571f959abc20236181c996`，包含 Flutter #190029。
+项目的 `pubspec.yaml` 和 `.fvmrc` 都锁定该 SDK，CI 的 SDK 下载渠道同步为 stable。
 
 v2 在主窗口和实际接收输入的 Flutter 子窗口关闭 Windows 的长按转右键，
 保留 Flutter 自己的长按、拖动和缩放识别。播放器的鼠标全屏快捷键还会
@@ -104,6 +104,6 @@ Debug `zlib.dll`；若发现引用则构建报错，避免遗漏实际依赖。
 不改引擎输入处理；本机仍需具备 MSVC x64 编译器、MSBuild 和 Windows SDK。
 源代码补丁以 `.fvm` 内 SDK 的实际版本为准，不允许跳过失败的项目补丁。
 
-产物：`dist/Pilipili-Windows-touch-debug-flutter-3.49.0-0.2.pre.zip`。
-普通测试机诊断版：`dist/Pilipili-Windows-touch-release-flutter-3.49.0-0.2.pre.zip`。
+产物：`dist/Pilipili-Windows-touch-debug-flutter-3.50.4.zip`。
+普通测试机诊断版：`dist/Pilipili-Windows-touch-release-flutter-3.50.4.zip`。
 构建信息见随包 `touch-debug-build.json`。

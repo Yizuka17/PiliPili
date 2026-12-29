@@ -34,7 +34,8 @@ abstract final class SettingBoxKey {
       enableAppVolume = 'enableAppVolume',
       appVolume = 'appVolume',
       enableHoverHighlight = 'enableHoverHighlight',
-      maxVolume = 'maxVolume';
+      maxVolume = 'maxVolume',
+      showImageViewProgress = 'showImageViewProgress';
 
   static const String enableVerticalExpand = 'enableVerticalExpand',
       feedBackEnable = 'feedBackEnable',
@@ -52,6 +53,7 @@ abstract final class SettingBoxKey {
       enableSmtc = 'enableSmtc',
       continuePlayInBackground = 'continuePlayInBackground',
       appRcmd = 'appRcmd',
+      rcmdSource = 'rcmdSource',
       enableSaveLastData = 'enableSaveLastData',
       minDurationForRcmd = 'minDurationForRcmd',
       minPlayForRcmd = 'minPlayForRcmd',
@@ -142,7 +144,7 @@ abstract final class SettingBoxKey {
       enableLog = 'enableLog',
       errorLogDirectory = 'errorLogDirectory',
       memberTab = 'memberTab',
-      dynamicDetailRatio = 'dynamicDetailRatio',
+      dynamicDetailRatioV2 = 'dynamicDetailRatioV2',
       directExitOnBack = 'directExitOnBack',
       quickFavId = 'quickFavId',
       showFsScreenshotBtn = 'showFsScreenshotBtn',
@@ -151,8 +153,10 @@ abstract final class SettingBoxKey {
       showMemberShop = 'showMemberShop',
       enablePlayAll = 'enablePlayAll',
       enableTapDm = 'enableTapDm',
+      enableTwoFingerDoubleTapDm = 'enableTwoFingerDoubleTapDm',
       setSystemBrightness = 'setSystemBrightness',
       downloadPath = 'downloadPath',
+      cachePlayInfo = 'cachePlayInfo',
       imageSavePath = 'imageSavePath',
       followOrderType = 'followOrderType',
       enableImgMenu = 'enableImgMenu',
@@ -168,7 +172,9 @@ abstract final class SettingBoxKey {
       buvid = 'buvid',
       blockAtOnlyReply = 'blockAtOnlyReply',
       blockReplyAtCount = 'blockReplyAtCount',
-      filterIntro = 'filterIntro';
+      filterIntro = 'filterIntro',
+      showRefreshFAB = 'showRefreshFAB',
+      autoWearMedal = 'autoWearMedal';
 
   static const String superChatType = 'superChatType',
       enableFullScreenSC = 'enableFullScreenSC',
@@ -259,7 +265,8 @@ abstract final class SettingBoxKey {
       reduceLuxColor = 'reduceLuxColor',
       liveCdnUrl = 'liveCdnUrl',
       saveReply = 'saveReply',
-      appFont = 'appFont';
+      appFont = 'appFont',
+      foldDepth = 'foldDepth';
 }
 
 abstract final class LocalCacheKey {

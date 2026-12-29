@@ -3,6 +3,7 @@ import 'package:Pilipili/models/common/account_type.dart';
 import 'package:Pilipili/pages/mine/controller.dart';
 import 'package:Pilipili/utils/accounts/account.dart';
 import 'package:Pilipili/utils/login_utils.dart';
+import 'package:Pilipili/utils/storage_pref.dart';
 import 'package:hive_ce/hive.dart';
 
 abstract final class Accounts {
@@ -11,7 +12,8 @@ abstract final class Accounts {
     AccountType.values.length,
     AnonymousAccount(),
   );
-  static bool get mainEqVideo => main == video;
+  static bool get isMainVip => Pref.userInfoCache?.vipStatus == 1;
+  static bool get isVideoVip => main == video ? isMainVip : true;
   static Account get main => accountMode[AccountType.main.index];
   static Account get video => accountMode[AccountType.video.index];
   static Account get heartbeat => accountMode[AccountType.heartbeat.index];

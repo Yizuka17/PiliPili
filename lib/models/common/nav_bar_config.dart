@@ -1,4 +1,4 @@
-import 'package:Pilipili/common/widgets/custom_icon.dart';
+import 'package:Pilipili/common/widgets/icon/custom_icons.dart';
 import 'package:Pilipili/models/common/enum_with_label.dart';
 import 'package:Pilipili/pages/dynamics/view.dart';
 import 'package:Pilipili/pages/home/view.dart';

@@ -1,6 +1,6 @@
 import 'dart:io' show Platform;
 
-import 'package:Pilipili/common/widgets/custom_icon.dart';
+import 'package:Pilipili/common/widgets/icon/custom_icons.dart';
 import 'package:Pilipili/common/widgets/image_grid/image_grid_view.dart';
 import 'package:Pilipili/models/common/audio_normalization.dart';
 import 'package:Pilipili/models/common/super_chat_type.dart';
@@ -19,6 +19,7 @@ import 'package:Pilipili/services/playback_volume.dart';
 import 'package:Pilipili/utils/android/android_helper.dart';
 import 'package:Pilipili/utils/desktop/window_controller.dart';
 import 'package:Pilipili/utils/extension/num_ext.dart';
+import 'package:Pilipili/utils/global_data.dart';
 import 'package:Pilipili/utils/ios/pip_helper.dart';
 import 'package:Pilipili/utils/platform_utils.dart';
 import 'package:Pilipili/utils/storage.dart';
@@ -203,13 +204,13 @@ List<SettingsModel> get playSettings => [
     title: '横屏分P/合集列表显示在Tab栏',
     leading: const Icon(Icons.format_list_numbered_rtl_sharp),
     setKey: SettingBoxKey.horizontalSeasonPanel,
-    defaultVal: Pref.horizontalScreen,
+    defaultVal: GlobalData().horizontalScreen,
   ),
   SwitchModel(
     title: '横屏播放页在侧栏打开UP主页',
     leading: const Icon(Icons.account_circle_outlined),
     setKey: SettingBoxKey.horizontalMemberPage,
-    defaultVal: Pref.horizontalScreen,
+    defaultVal: GlobalData().horizontalScreen,
   ),
   SwitchModel(
     title: '横屏在侧栏打开图片预览',
@@ -299,6 +300,12 @@ List<SettingsModel> get playSettings => [
     leading: Icon(Icons.keyboard_alt_outlined),
     setKey: SettingBoxKey.keyboardControl,
     defaultVal: true,
+  ),
+  const SwitchModel(
+    title: '自动佩戴直播间粉丝牌',
+    leading: Icon(MdiIcons.medalOutline),
+    setKey: SettingBoxKey.autoWearMedal,
+    defaultVal: false,
   ),
   PopupModel(
     title: 'SuperChat (醒目留言) 显示类型',

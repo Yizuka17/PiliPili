@@ -57,6 +57,7 @@ class _LivePageState extends State<LivePage>
       margin: const EdgeInsets.symmetric(horizontal: Style.safeSpace),
       decoration: const BoxDecoration(borderRadius: Style.mdRadius),
       child: refreshIndicator(
+        key: controller.refreshKey,
         onRefresh: controller.onRefresh,
         child: CustomScrollView(
           controller: controller.scrollController,
@@ -83,12 +84,14 @@ class _LivePageState extends State<LivePage>
       return LiveSliverPinnedHeader(
         areaHeight: areaHeight + 16 /* padding */,
         backgroundColor: colorScheme.surface,
+        callback: controller.onTopHeightChanged,
         child: Column(
           children: [..._buildFollowList(follow), area],
         ),
       );
     }
 
+    controller.onTopHeightChanged(0.0);
     return SliverPinnedHeader(
       backgroundColor: colorScheme.surface,
       child: area,
@@ -190,11 +193,14 @@ class _LivePageState extends State<LivePage>
 
   Widget _buildBody(LoadingState<List?> loadingState) {
     return switch (loadingState) {
-      Loading() => SliverGrid(
-        gridDelegate: gridDelegate,
-        delegate: const SliverSingleChildDelegate(
-          child: VideoCardVSkeleton(),
-          count: 10,
+      Loading() => SliverPadding(
+        padding: const .only(top: Style.cardSpace),
+        sliver: SliverGrid(
+          gridDelegate: gridDelegate,
+          delegate: const SliverSingleChildDelegate(
+            child: VideoCardVSkeleton(),
+            count: 10,
+          ),
         ),
       ),
       Success(:final response) => SliverMainAxisGroup(

@@ -27,10 +27,13 @@ jobs:
           $taskSdkVersion = (Get-Content .fvmrc -Raw | ConvertFrom-Json).flutter
           "version=$taskSdkVersion" | Add-Content -LiteralPath $env:GITHUB_OUTPUT
 
+      - name: Install unzip
+        run: choco install unzip -y
+
       - name: Setup flutter
         uses: subosito/flutter-action@v2
         with:
-          channel: beta
+          channel: stable
           flutter-version: ${{ steps.sdk_version.outputs.version }}
 
       - name: Add Inno Setup

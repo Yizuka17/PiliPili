@@ -138,7 +138,7 @@ class _ProbePageState extends State<ProbePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Flutter 3.49.0-0.2.pre，项目锁定的 media_kit 分支，真实 B站视频与接口'),
+          const Text('Flutter 3.50.4，项目锁定的 media_kit 分支，真实 B站视频与接口'),
           const SizedBox(height: 14),
           Row(
             children: [

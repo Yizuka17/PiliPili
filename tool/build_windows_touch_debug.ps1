@@ -45,7 +45,7 @@ try {
     $env:GITHUB_WORKSPACE = $workspace
     $env:GITHUB_ENV = Join-Path $workspace '.fvm/build-env.txt'
     $env:PATH = "$sdk\bin;$env:PATH"
-    $env:PILI_FLUTTER_BETA_PATCHES = '1'
+    $env:PILI_FLUTTER_BETA_PATCHES = if ($version -eq '3.49.0-0.2.pre') { '1' } else { '0' }
 
     $toolsDir = Join-Path $workspace '.fvm/tools'
     New-Item -ItemType Directory -Path $toolsDir -Force | Out-Null

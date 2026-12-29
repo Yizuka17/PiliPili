@@ -110,7 +110,13 @@ $TextPainterPatch = "lib/scripts/text_painter.patch"
 
 $SliverPatch = "lib/scripts/sliver.patch"
 
-$RefreshIndicatorPatch = "lib/scripts/refresh_indicator.patch"
+$MediaQueryPatch = "lib/scripts/media_query.patch"
+
+$HeroPatch = "lib/scripts/hero.patch"
+
+$SliverListPatch = "lib/scripts/sliver_list.patch"
+
+$SliverPersistentHeaderPatch = "lib/scripts/sliver_persistent_header.patch"
 
 # TODO: remove
 # https://github.com/flutter/flutter/issues/124078
@@ -154,8 +160,8 @@ $patches = @($ModalBarrierPatch, $TextSelectionPatch, $MouseCursorPatch,
             $SelectableRegionPatch, $EditableTextPatch, $TextFieldPatch,
             $ScrollPositionPatch, $ScrollablePatch, $ScrollableGesturePatch,
             $DraggableScrollableSheetPatch, $ScaffoldPatch, $TextPatch,
-            $TextPainterPatch, $SliverPatch, $RefreshIndicatorPatch,
-            $DoubleTapGesturePatch)
+            $TextPainterPatch, $SliverPatch,$DoubleTapGesturePatch,
+            $MediaQueryPatch, $HeroPatch, $SliverListPatch, $SliverPersistentHeaderPatch)
 
 switch ($platform.ToLower()) {
     "android" {
@@ -226,111 +232,49 @@ $TextFieldPatchMaterial = "lib/scripts/material/text_field.patch"
 
 $ScaffoldPatchMaterial = "lib/scripts/material/scaffold.patch"
 
-$RefreshIndicatorPatchMaterial = "lib/scripts/material/refresh_indicator.patch"
-
 $TabsPatchMaterial = "lib/scripts/material/tabs.patch"
 
 $HoverHighlightPatchMaterial = "lib/scripts/material/hover_highlight.patch"
 
+$HeroControllerPatchMaterial = "lib/scripts/material/hero_controller.patch"
+
+$AppBarPatchMaterial = "lib/scripts/material/app_bar.patch"
+
+$FlexibleSpaceBarPatchMaterial = "lib/scripts/material/flexible_space_bar.patch"
+
 $patches_material = @($ModalBarrierPatchMaterial, $NavigationDrawerPatchMaterial, $PopupMenuPatchMaterial,
-                    $FABPatchMaterial, $TextFieldPatchMaterial, $ScaffoldPatchMaterial, $RefreshIndicatorPatchMaterial,
-                    $TabsPatchMaterial, $HoverHighlightPatchMaterial)
+                    $FABPatchMaterial, $TextFieldPatchMaterial, $ScaffoldPatchMaterial, $TabsPatchMaterial,
+                    $HeroControllerPatchMaterial, $AppBarPatchMaterial, $FlexibleSpaceBarPatchMaterial, $HoverHighlightPatchMaterial)
 
-$PubCacheDir = if ($env:PUB_CACHE) { $env:PUB_CACHE } else { "~/.pub-cache" }
-
-switch ($platform.ToLower()) {
-    "android" {
-        $patches_material += $BottomSheetAndroidPatchMaterial
-    }
-    "ios" {
-        $patches_material += $BottomSheetIOSFlutterMaterialPatchMaterial
-    }
-    "linux" {
-    }
-    "macos" {
-    }
-    "windows" {
-        if (-not $env:PUB_CACHE) {
-            $PubCacheDir = "$env:LOCALAPPDATA/Pub/Cache"
-        }
-    }
-    default {}
+if ($platform -eq 'android') {
+    $patches_material += $BottomSheetAndroidPatchMaterial
+} elseif ($platform -eq 'ios') {
+    $patches_material += $BottomSheetIOSFlutterMaterialPatchMaterial
 }
 
 flutter pub get
 if ($LASTEXITCODE -ne 0) { throw 'flutter pub get failed' }
 
-if ($platform.ToLower() -eq 'windows') {
-    # vswhere emits UTF-8 when requested; decoding it using the Windows code
-    # page corrupts localized Visual Studio metadata in native-assets builds.
-    $taskPackageConfigPath = Join-Path $env:GITHUB_WORKSPACE '.dart_tool/package_config.json'
-    $taskPackageConfig = Get-Content -LiteralPath $taskPackageConfigPath -Raw | ConvertFrom-Json
-    $taskNativeToolchain = $taskPackageConfig.packages | Where-Object name -eq 'native_toolchain_c'
-    if ($taskNativeToolchain) {
-        $taskPackageUri = [System.Uri]::new([System.Uri]::new($taskPackageConfigPath), $taskNativeToolchain.rootUri)
-        Set-Location $taskPackageUri.LocalPath
-        Apply-ProjectPatch "$env:GITHUB_WORKSPACE/lib/scripts/native_toolchain_utf8.patch"
-        Set-Location $env:GITHUB_WORKSPACE
+# Resolve the exact packages selected by pub, even with several cached versions.
+$packageConfigPath = Join-Path $env:GITHUB_WORKSPACE '.dart_tool/package_config.json'
+$packageConfig = Get-Content -LiteralPath $packageConfigPath -Raw | ConvertFrom-Json
+function Apply-PackagePatches([string]$Name, [string[]]$Patches) {
+    $package = $packageConfig.packages | Where-Object name -eq $Name
+    if (-not $package) { throw "$Name not found in package_config.json" }
+    $packageUri = [System.Uri]::new([System.Uri]::new($packageConfigPath), $package.rootUri)
+    Push-Location -LiteralPath $packageUri.LocalPath
+    try {
+        foreach ($patch in $Patches) {
+            Apply-ProjectPatch "$env:GITHUB_WORKSPACE/$patch"
+        }
+    } finally {
+        Pop-Location
     }
 }
 
-$MaterialUiDir = Get-ChildItem "$PubCacheDir/hosted/pub.dev" -Directory |
-    Where-Object { $_.Name -like "material_ui-*" } |
-    Select-Object -Last 1
-
-if (-not $MaterialUiDir) {
-    throw "material_ui package not found in pub cache"
+Apply-PackagePatches 'material_ui' $patches_material
+$patches_cupertino = @("lib/scripts/cupertino/nav_bar.patch")
+if ($platform -eq 'ios') {
+    $patches_cupertino += "lib/scripts/cupertino/bottom_sheet_ios_flutter.patch"
 }
-
-Write-Host "material_ui dir: $($MaterialUiDir.FullName)"
-
-Get-ChildItem -Path "$env:GITHUB_WORKSPACE/lib/scripts/material" -Filter *.patch | ForEach-Object {
-    (Get-Content $_.FullName -Raw) -replace "`r`n", "`n" | 
-        Set-Content -NoNewline $_.FullName
-}
-
-cd $MaterialUiDir.FullName
-
-foreach ($patch in $patches_material) {
-    Apply-ProjectPatch "$env:GITHUB_WORKSPACE/$patch"
-}
-
-$BottomSheetIOSFlutterPatchCupertino = "lib/scripts/cupertino/bottom_sheet_ios_flutter.patch"
-
-$patches_cupertino = @()
-
-switch ($platform.ToLower()) {
-    "android" {
-    }
-    "ios" {
-        $patches_cupertino += $BottomSheetIOSFlutterPatchCupertino
-    }
-    "linux" {
-    }
-    "macos" {
-    }
-    "windows" {
-    }
-    default {}
-}
-
-$CupertinoUiDir = Get-ChildItem "$PubCacheDir/hosted/pub.dev" -Directory |
-    Where-Object { $_.Name -like "cupertino_ui-*" } |
-    Select-Object -Last 1
-
-if (-not $CupertinoUiDir) {
-    throw "cupertino_ui package not found in pub cache"
-}
-
-Write-Host "cupertino_ui dir: $($CupertinoUiDir.FullName)"
-
-Get-ChildItem -Path "$env:GITHUB_WORKSPACE/lib/scripts/cupertino" -Filter *.patch | ForEach-Object {
-    (Get-Content $_.FullName -Raw) -replace "`r`n", "`n" | 
-        Set-Content -NoNewline $_.FullName
-}
-
-cd $CupertinoUiDir.FullName
-
-foreach ($patch in $patches_cupertino) {
-    Apply-ProjectPatch "$env:GITHUB_WORKSPACE/$patch"
-}
+Apply-PackagePatches 'cupertino_ui' $patches_cupertino

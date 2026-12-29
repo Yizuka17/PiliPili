@@ -1,6 +1,5 @@
 import 'package:Pilipili/http/loading_state.dart';
 import 'package:Pilipili/http/member.dart';
-import 'package:Pilipili/models/common/member/contribute_type.dart';
 import 'package:Pilipili/models_new/space/space_archive/data.dart';
 import 'package:Pilipili/models_new/space/space_archive/item.dart';
 import 'package:Pilipili/pages/common/common_list_controller.dart';
@@ -35,7 +34,8 @@ class MemberComicController
   @override
   Future<LoadingState<SpaceArchiveData>> customGetData() =>
       MemberHttp.spaceArchive(
-        type: ContributeType.comic,
+        type: .comic,
         mid: mid,
+        pn: page,
       );
 }

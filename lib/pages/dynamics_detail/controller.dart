@@ -1,20 +1,20 @@
 import 'dart:async';
 
-import 'package:Pilipili/common/widgets/scroll_physics.dart' show ReloadMixin;
 import 'package:Pilipili/http/dynamics.dart';
 import 'package:Pilipili/http/loading_state.dart';
 import 'package:Pilipili/http/reply.dart';
 import 'package:Pilipili/models/dynamics/result.dart';
 import 'package:Pilipili/models_new/dynamic/dyn_mention/item.dart';
+import 'package:Pilipili/pages/common/common_controller.dart';
 import 'package:Pilipili/pages/common/dyn/common_dyn_controller.dart';
-import 'package:Pilipili/pages/common/reply_controller.dart';
+import 'package:Pilipili/pages/common/reply/reply_controller.dart';
 import 'package:Pilipili/utils/id_utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 
 class DynamicDetailController extends CommonDynController
     with
-        ReloadMixin,
+        CommonReloadMixin,
         GetSingleTickerProviderStateMixin,
         ReplyLocateMixin,
         MainReplyLocateMixin,
@@ -87,11 +87,5 @@ class DynamicDetailController extends CommonDynController
         }
       });
     }
-  }
-
-  @override
-  Future<void> onReload() {
-    reload = true;
-    return super.onReload();
   }
 }

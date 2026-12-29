@@ -1,11 +1,11 @@
 import 'dart:io' show Platform, Directory;
 
-import 'package:Pilipili/common/widgets/custom_icon.dart';
 import 'package:Pilipili/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:Pilipili/common/widgets/flutter/refresh_indicator.dart'
     show RefreshIndicator, displacement, refreshDragExtent;
 import 'package:Pilipili/common/widgets/gesture/horizontal_drag_gesture_recognizer.dart'
     show deviceTouchSlop, touchSlopH;
+import 'package:Pilipili/common/widgets/icon/custom_icons.dart';
 import 'package:Pilipili/common/widgets/image_grid/image_grid_view.dart'
     show ImageGridView, ImageModel;
 import 'package:Pilipili/http/fav.dart';
@@ -13,6 +13,7 @@ import 'package:Pilipili/http/loading_state.dart';
 import 'package:Pilipili/models/common/sponsor_block/skip_type.dart';
 import 'package:Pilipili/pages/common/slide/common_slide_page.dart';
 import 'package:Pilipili/pages/home/controller.dart';
+import 'package:Pilipili/pages/main/controller.dart';
 import 'package:Pilipili/pages/setting/models/model.dart';
 import 'package:Pilipili/pages/setting/widgets/slider_dialog.dart';
 import 'package:Pilipili/services/download/download_service.dart';
@@ -20,8 +21,8 @@ import 'package:Pilipili/services/windows_smtc.dart';
 import 'package:Pilipili/utils/accounts.dart';
 import 'package:Pilipili/utils/android/bindings.g.dart';
 import 'package:Pilipili/utils/desktop/window_controller.dart';
-import 'package:Pilipili/utils/extension/num_ext.dart';
 import 'package:Pilipili/utils/extension/get_ext.dart';
+import 'package:Pilipili/utils/extension/num_ext.dart';
 import 'package:Pilipili/utils/feed_back.dart';
 import 'package:Pilipili/utils/filtering_text.dart';
 import 'package:Pilipili/utils/image_utils.dart';
@@ -246,6 +247,7 @@ List<SettingsModel> get extraSettings => [
     leading: Icon(Icons.beach_access_outlined),
     setKey: SettingBoxKey.disableLikeMsg,
     defaultVal: false,
+    onChanged: _onDisableLikeMsgChanged,
   ),
   const SwitchModel(
     title: '启用HTTP/2',
@@ -334,12 +336,14 @@ void _showDownPathDialog(BuildContext context, VoidCallback setState) {
         DialogOption(
           onPressed: () async {
             Get.back();
-            final path = await FilePicker.getDirectoryPath(
+            final uri = await FilePicker.pickDirectory(
               initialDirectory: Directory(downloadPath).existsSync()
                   ? downloadPath
                   : null,
             );
-            if (path == null || path == downloadPath) return;
+            if (uri == null) return;
+            final path = uri.toFilePath();
+            if (path == downloadPath) return;
             downloadPath = path;
             setState();
             Get.find<DownloadService>().initDownloadList();
@@ -621,4 +625,8 @@ void _showCacheDialog(BuildContext context, VoidCallback setState) {
       ],
     ),
   );
+}
+
+void _onDisableLikeMsgChanged(bool value) {
+  Get.safeFind<MainController>()?.disableLikeMsg = value;
 }

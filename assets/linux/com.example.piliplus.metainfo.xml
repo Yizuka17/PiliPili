@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.example.piliplus</id>
+  <launchable type="desktop-id">com.example.piliplus.desktop</launchable>
+  <name>Pilipili</name>
+  <summary>A third-party Bilibili client built with Flutter</summary>
+  <summary xml:lang="zh-CN">使用 Flutter 开发的哔哩哔哩第三方客户端</summary>
+  <summary xml:lang="zh-TW">使用 Flutter 開發的嗶哩嗶哩第三方用戶端</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <description>
+    <p>Pilipili is a third-party Bilibili client developed with Flutter. It provides a smooth video, live streaming and community experience on Linux, Windows, macOS, Android and iOS.</p>
+    <p xml:lang="zh-CN">Pilipili 是一个使用 Flutter 开发的哔哩哔哩第三方客户端，在 Linux、Windows、macOS、Android 和 iOS 上提供流畅的视频、直播与社区体验。</p>
+    <p xml:lang="zh-TW">Pilipili 是一個使用 Flutter 開發的嗶哩嗶哩第三方用戶端，在 Linux、Windows、macOS、Android 與 iOS 上提供流暢的影片、直播與社群體驗。</p>
+    <p>Features:</p>
+    <p xml:lang="zh-CN">功能特性：</p>
+    <p xml:lang="zh-TW">功能特色：</p>
+    <ul>
+      <li>Play videos with danmaku, subtitles, multiple resolutions, audio quality and playback speed options, plus offline caching.</li>
+      <li xml:lang="zh-CN">支持弹幕、字幕、多种画质与音质、倍速播放，并支持离线缓存。</li>
+      <li xml:lang="zh-TW">支援彈幕、字幕、多種畫質與音質、倍速播放，並支援離線快取。</li>
+      <li>Watch live streams with danmaku, Super Chat and live notifications.</li>
+      <li xml:lang="zh-CN">观看直播，发送弹幕与 Super Chat，并接收直播通知。</li>
+      <li xml:lang="zh-TW">觀看直播，發送彈幕與 Super Chat，並接收直播通知。</li>
+      <li>Browse recommendations, popular videos, Bangumi, dynamics, comments and user profiles.</li>
+      <li xml:lang="zh-CN">浏览推荐、热门视频、番剧、动态、评论与用户主页。</li>
+      <li xml:lang="zh-TW">瀏覽推薦、熱門影片、番劇、動態、留言與使用者主頁。</li>
+      <li>Manage favorites, watch later, watch history, offline downloads and multiple accounts.</li>
+      <li xml:lang="zh-CN">管理收藏夹、稍后再看、观看记录、离线缓存与多账号。</li>
+      <li xml:lang="zh-TW">管理收藏夾、稍後觀看、觀看紀錄、離線快取與多帳號。</li>
+      <li>Support SponsorBlock, DLNA casting, WebDAV backup, picture-in-picture, MPRIS media controls and dark mode.</li>
+      <li xml:lang="zh-CN">支持 SponsorBlock、DLNA 投屏、WebDAV 备份、画中画、MPRIS 媒体控制与深色模式。</li>
+      <li xml:lang="zh-TW">支援 SponsorBlock、DLNA 投放、WebDAV 備份、子母畫面、MPRIS 媒體控制與深色模式。</li>
+    </ul>
+    <p>All APIs are collected from the official Bilibili website. Pilipili is intended for learning and testing only.</p>
+    <p xml:lang="zh-CN">所有 API 均收集自哔哩哔哩官方网站。Pilipili 仅供学习与测试使用。</p>
+    <p xml:lang="zh-TW">所有 API 皆收集自嗶哩嗶哩官方網站。Pilipili 僅供學習與測試使用。</p>
+  </description>
+  <developer id="io.github.yizuka17">
+    <name>Pilipili Contributors</name>
+    <name xml:lang="zh-CN">Pilipili 贡献者</name>
+    <name xml:lang="zh-TW">Pilipili 貢獻者</name>
+  </developer>
+  <url type="homepage">https://github.com/Yizuka17/PiliPili</url>
+  <url type="bugtracker">https://github.com/Yizuka17/PiliPili/issues</url>
+  <url type="vcs-browser">https://github.com/Yizuka17/PiliPili</url>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Video</category>
+    <category>Player</category>
+  </categories>
+  <keywords>
+    <keyword translate="no">Bilibili</keyword>
+    <keyword>video</keyword>
+    <keyword>danmaku</keyword>
+    <keyword>anime</keyword>
+    <keyword>bangumi</keyword>
+    <keyword>live streaming</keyword>
+    <keyword xml:lang="zh-CN">哔哩哔哩</keyword>
+    <keyword xml:lang="zh-CN">视频</keyword>
+    <keyword xml:lang="zh-CN">弹幕</keyword>
+    <keyword xml:lang="zh-CN">番剧</keyword>
+    <keyword xml:lang="zh-CN">直播</keyword>
+    <keyword xml:lang="zh-TW">嗶哩嗶哩</keyword>
+    <keyword xml:lang="zh-TW">影片</keyword>
+    <keyword xml:lang="zh-TW">彈幕</keyword>
+    <keyword xml:lang="zh-TW">番劇</keyword>
+    <keyword xml:lang="zh-TW">直播</keyword>
+  </keywords>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Pilipili on desktop and mobile</caption>
+      <caption xml:lang="zh-CN">Pilipili 桌面端与移动端界面</caption>
+      <caption xml:lang="zh-TW">Pilipili 桌面端與行動端介面</caption>
+      <image type="source" width="1920" height="1440">https://raw.githubusercontent.com/Yizuka17/PiliPili/main/assets/screenshots/main_screen.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Video details and comments in light and dark themes</caption>
+      <caption xml:lang="zh-CN">浅色与深色主题下的视频详情和评论</caption>
+      <caption xml:lang="zh-TW">淺色與深色主題下的影片詳情和留言</caption>
+      <image type="source" width="1920" height="1440">https://raw.githubusercontent.com/Yizuka17/PiliPili/main/assets/screenshots/174shots_so.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1">
+    <content_attribute id="violence-cartoon">mild</content_attribute>
+    <content_attribute id="violence-fantasy">mild</content_attribute>
+    <content_attribute id="violence-realistic">mild</content_attribute>
+    <content_attribute id="violence-bloodshed">mild</content_attribute>
+    <content_attribute id="violence-sexual">none</content_attribute>
+    <content_attribute id="violence-desecration">none</content_attribute>
+    <content_attribute id="violence-slavery">none</content_attribute>
+    <content_attribute id="drugs-alcohol">mild</content_attribute>
+    <content_attribute id="drugs-narcotics">none</content_attribute>
+    <content_attribute id="drugs-tobacco">mild</content_attribute>
+    <content_attribute id="sex-nudity">none</content_attribute>
+    <content_attribute id="sex-themes">mild</content_attribute>
+    <content_attribute id="language-profanity">mild</content_attribute>
+    <content_attribute id="language-humor">mild</content_attribute>
+    <content_attribute id="language-discrimination">mild</content_attribute>
+    <content_attribute id="social-chat">moderate</content_attribute>
+    <content_attribute id="social-info">mild</content_attribute>
+    <content_attribute id="social-audio">none</content_attribute>
+    <content_attribute id="social-location">none</content_attribute>
+    <content_attribute id="social-contacts">none</content_attribute>
+    <content_attribute id="money-purchasing">mild</content_attribute>
+    <content_attribute id="money-advertising">mild</content_attribute>
+    <content_attribute id="money-gambling">none</content_attribute>
+  </content_rating>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <recommends>
+    <internet>always</internet>
+  </recommends>
+  <supports>
+    <internet>offline-only</internet>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <provides>
+    <binary>pilipili</binary>
+    <mediatype>x-scheme-handler/bilibili</mediatype>
+  </provides>
+  <branding>
+    <color type="primary" scheme_preference="light">#5cb67b</color>
+    <color type="primary" scheme_preference="dark">#5cb67b</color>
+  </branding>
+</component>

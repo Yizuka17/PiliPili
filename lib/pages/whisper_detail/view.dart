@@ -10,6 +10,7 @@ import 'package:Pilipili/common/widgets/loading_widget/loading_widget.dart';
 import 'package:Pilipili/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:Pilipili/common/widgets/scroll_physics.dart'
     show platformAlwaysClampingPhysics;
+import 'package:Pilipili/common/widgets/view_safe_area.dart';
 import 'package:Pilipili/grpc/bilibili/im/type.pb.dart' show Msg;
 import 'package:Pilipili/http/loading_state.dart';
 import 'package:Pilipili/http/msg.dart';
@@ -53,7 +54,6 @@ class _WhisperDetailPageState
 
   @override
   Widget build(BuildContext context) {
-    final padding = MediaQuery.viewPaddingOf(context);
     late final containerColor = ElevationOverlay.colorWithOverlay(
       theme.colorScheme.surface,
       theme.colorScheme.onSurface.withValues(alpha: 0.04),
@@ -109,7 +109,7 @@ class _WhisperDetailPageState
             tooltip: '设置',
             onPressed: () => Get.to(
               WhisperLinkSettingPage(
-                talkerUid: _whisperDetailController.talkerId,
+                talkerUid: _whisperDetailController.talkerId.toInt(),
               ),
             ),
             icon: Icon(
@@ -121,8 +121,7 @@ class _WhisperDetailPageState
           const SizedBox(width: 5),
         ],
       ),
-      body: Padding(
-        padding: EdgeInsets.only(left: padding.left, right: padding.right),
+      body: ViewSafeArea.horizontal(
         child: Column(
           children: [
             Expanded(
@@ -144,7 +143,7 @@ class _WhisperDetailPageState
                 child: buildPanelContainer(containerColor),
               ),
             ] else
-              SizedBox(height: padding.bottom),
+              const ViewSafeArea.bottom(),
           ],
         ),
       ),

@@ -1,15 +1,18 @@
 import 'dart:math';
 
-import 'package:Pilipili/common/widgets/emote_tooltip.dart';
+import 'package:Pilipili/common/widgets/emote_tooltip_builder.dart';
 import 'package:Pilipili/common/widgets/image/network_img_layer.dart';
 import 'package:Pilipili/common/widgets/loading_widget/loading_widget.dart';
 import 'package:Pilipili/common/widgets/scroll_physics.dart'
     show tabBarView, platformClampingPhysics;
+import 'package:Pilipili/common/widgets/view_safe_area.dart';
 import 'package:Pilipili/http/loading_state.dart';
 import 'package:Pilipili/models/common/image_type.dart';
 import 'package:Pilipili/models_new/live/live_emote/datum.dart';
 import 'package:Pilipili/models_new/live/live_emote/emoticon.dart';
 import 'package:Pilipili/pages/live_emote/controller.dart';
+import 'package:Pilipili/utils/color_utils.dart';
+import 'package:Pilipili/utils/extension/theme_ext.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -89,9 +92,66 @@ class _LiveEmotePanelState extends State<LiveEmotePanel>
                             itemCount: emote.length,
                             itemBuilder: (context, index) {
                               final e = emote[index];
-                              return Material(
-                                type: MaterialType.transparency,
-                                child: InkWell(
+                              final hasPerm = e.perm != 0;
+
+                              Widget child = emoteTooltipBuilder(
+                                enable: true,
+                                size: 70,
+                                colorScheme: theme.colorScheme,
+                                url: e.url,
+                                emote: e.emoji,
+                                triggerMode: kTriggerMode,
+                                child: Padding(
+                                  padding: const EdgeInsets.all(6),
+                                  child: NetworkImgLayer(
+                                    fit: BoxFit.contain,
+                                    src: e.url,
+                                    width: width,
+                                    height: height,
+                                    type: ImageType.emote,
+                                    quality: item.pkgType == 3 ? 1 : 80,
+                                    color: hasPerm ? null : Colors.black38,
+                                    colorBlendMode: hasPerm ? null : .srcATop,
+                                  ),
+                                ),
+                              );
+
+                              if (e.unlockShowText?.isNotEmpty ?? false) {
+                                child = Stack(
+                                  clipBehavior: .none,
+                                  children: [
+                                    child,
+                                    Positioned(
+                                      right: 0,
+                                      top: 0,
+                                      child: Container(
+                                        padding: const .all(2),
+                                        decoration: BoxDecoration(
+                                          borderRadius: const .all(
+                                            .circular(2),
+                                          ),
+                                          color:
+                                              e.unlockShowColor != null &&
+                                                  e.unlockShowColor != '#FF6699'
+                                              ? ColourUtils.parseColor(
+                                                  e.unlockShowColor!,
+                                                )
+                                              : theme.colorScheme.btnColor,
+                                        ),
+                                        child: Text(
+                                          e.unlockShowText!,
+                                          style: const TextStyle(
+                                            height: 1,
+                                            fontSize: 10,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              }
+                              if (hasPerm) {
+                                child = InkWell(
                                   borderRadius: const BorderRadius.all(
                                     Radius.circular(6),
                                   ),
@@ -102,26 +162,13 @@ class _LiveEmotePanelState extends State<LiveEmotePanel>
                                       widget.onSendEmoticonUnique(e);
                                     }
                                   },
-                                  child: emoteTooltipBuilder(
-                                    enable: true,
-                                    size: 70,
-                                    colorScheme: theme.colorScheme,
-                                    url: e.url,
-                                    emote: e.emoji,
-                                    triggerMode: kTriggerMode,
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(6),
-                                      child: NetworkImgLayer(
-                                        fit: BoxFit.contain,
-                                        src: e.url,
-                                        width: width,
-                                        height: height,
-                                        type: ImageType.emote,
-                                        quality: item.pkgType == 3 ? 1 : 80,
-                                      ),
-                                    ),
-                                  ),
-                                ),
+                                  child: child,
+                                );
+                              }
+
+                              return Material(
+                                type: MaterialType.transparency,
+                                child: child,
                               );
                             },
                           );
@@ -153,7 +200,7 @@ class _LiveEmotePanelState extends State<LiveEmotePanel>
                         )
                         .toList(),
                   ),
-                  SizedBox(height: MediaQuery.viewPaddingOf(context).bottom),
+                  const ViewSafeArea.bottom(),
                 ],
               )
             : _errorWidget(),

@@ -64,7 +64,7 @@ jobs:
               uses: actions/setup-java@v5
               with:
                   distribution: "zulu"
-                  java-version: "17"
+                  java-version: "21"
                   cache: "gradle"
                   cache-dependency-path: |
                       android/*.gradle*
@@ -74,7 +74,7 @@ jobs:
               uses: subosito/flutter-action@v2
               id: flutter-action
               with:
-                  channel: beta
+                  channel: stable
                   flutter-version-file: pubspec.yaml
                   cache: true
 

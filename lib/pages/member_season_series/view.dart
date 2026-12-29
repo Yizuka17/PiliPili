@@ -2,6 +2,7 @@ import 'package:Pilipili/common/widgets/loading_widget/http_error.dart';
 import 'package:Pilipili/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:Pilipili/common/widgets/scroll_physics.dart';
 import 'package:Pilipili/common/widgets/view_safe_area.dart';
+import 'package:Pilipili/common/widgets/view_sliver_safe_area.dart';
 import 'package:Pilipili/http/loading_state.dart';
 import 'package:Pilipili/models/common/member/contribute_type.dart';
 import 'package:Pilipili/models_new/space/space_season_series/season.dart'
@@ -49,10 +50,7 @@ class _SeasonSeriesPageState extends State<SeasonSeriesPage>
     return CustomScrollView(
       physics: platformAlwaysClampingPhysics,
       slivers: [
-        SliverPadding(
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.viewPaddingOf(context).bottom + 100,
-          ),
+        ViewSliverSafeArea.bottom(
           sliver: Obx(
             () => _buildBody(_controller.loadingState.value),
           ),
@@ -83,7 +81,7 @@ class _SeasonSeriesPageState extends State<SeasonSeriesPage>
                       Get.to(
                         SimpleScaffold(
                           appBar: AppBar(title: Text(item.meta!.name!)),
-                          body: ViewSafeArea(
+                          body: ViewSafeArea.horizontal(
                             child: MemberVideo(
                               type: isSeason
                                   ? ContributeType.season

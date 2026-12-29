@@ -3,7 +3,7 @@ import 'package:Pilipili/common/widgets/image/network_img_layer.dart';
 import 'package:Pilipili/common/widgets/stat/stat.dart';
 import 'package:Pilipili/models/common/stat_type.dart';
 import 'package:Pilipili/models_new/article/article_list/article.dart';
-import 'package:get/get.dart';
+import 'package:Pilipili/pages/article/view.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ArticleListItem extends StatelessWidget {
@@ -22,12 +22,9 @@ class ArticleListItem extends StatelessWidget {
       child: InkWell(
         onTap: () {
           final dynIdStr = item.dynIdStr;
-          Get.toNamed(
-            '/articlePage',
-            parameters: {
-              'id': dynIdStr ?? item.id!.toString(),
-              'type': dynIdStr != null ? 'opus' : 'read',
-            },
+          ArticlePage.toArticlePage(
+            id: dynIdStr ?? item.id!.toString(),
+            type: dynIdStr != null ? .opus : .read,
           );
         },
         child: Padding(
@@ -40,17 +37,10 @@ class ArticleListItem extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (item.imageUrls?.isNotEmpty == true)
-                AspectRatio(
-                  aspectRatio: Style.aspectRatio,
-                  child: LayoutBuilder(
-                    builder: (context, boxConstraints) {
-                      return NetworkImgLayer(
-                        src: item.imageUrls!.first,
-                        width: boxConstraints.maxWidth,
-                        height: boxConstraints.maxHeight,
-                      );
-                    },
-                  ),
+                NetworkImgLayer(
+                  width: 160,
+                  height: 100,
+                  src: item.imageUrls!.first,
                 ),
               Expanded(
                 child: Column(

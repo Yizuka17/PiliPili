@@ -139,7 +139,8 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
   double get maxWidth => size.width;
   double get maxHeight => size.height;
 
-  final RxDouble _brightnessValue = 0.0.obs;
+  late final RxDouble _brightnessValue =
+      plPlayerController.androidBrightness?.value ?? 0.0.obs;
   final RxBool _brightnessIndicator = false.obs;
   Timer? _brightnessTimer;
   final _desktopBrightness = DesktopBrightness();
@@ -164,6 +165,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
   }
 
   Future<void> _initializeBrightness() async {
+    if (Platform.isAndroid) return;
     if (PlatformUtils.isDesktop) {
       if (await _desktopBrightness.initialize() && mounted) {
         _brightnessValue.value = _desktopBrightness.value;
@@ -171,7 +173,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
       return;
     }
     try {
-      final system = Platform.isIOS || plPlayerController.setSystemBrightness;
+      final system = Platform.isIOS;
       final platform = ScreenBrightnessPlatform.instance;
       final value = await (system ? platform.system : platform.application);
       if (!mounted) return;
@@ -324,9 +326,12 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
   }
 
   Future<void> setBrightness(double value) async {
-    _brightnessValue.value = value;
+    final android = plPlayerController.androidBrightness;
+    if (android == null) _brightnessValue.value = value;
     try {
-      if (PlatformUtils.isDesktop) {
+      if (android != null) {
+        android.set(value);
+      } else if (PlatformUtils.isDesktop) {
         if (!await _desktopBrightness.setBrightness(value)) {
           if (!mounted) return;
           _setVolumeGesture();
@@ -334,7 +339,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
           SmartDialog.showToast('当前屏幕不支持调节亮度，左侧改为调节音量');
           return;
         }
-      } else if (Platform.isIOS || plPlayerController.setSystemBrightness) {
+      } else if (Platform.isIOS) {
         await ScreenBrightnessPlatform.instance.setSystemScreenBrightness(
           value,
         );
@@ -354,7 +359,6 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         _brightnessIndicator.value = false;
       }
     });
-    plPlayerController.brightness.value = value;
   }
 
   @override

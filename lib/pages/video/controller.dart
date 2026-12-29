@@ -129,9 +129,7 @@ class VideoDetailController extends GetxController
   final videoPlayerKey = GlobalKey();
   final childKey = GlobalKey<MiniScaffoldState>();
 
-  final plPlayerController = PlPlayerController.getInstance()
-    ..brightness.value = -1;
-  bool get setSystemBrightness => plPlayerController.setSystemBrightness;
+  final plPlayerController = PlPlayerController.getInstance();
   bool get removeSafeArea => plPlayerController.removeSafeArea;
   double get uiScale => plPlayerController.uiScale;
 
@@ -147,9 +145,6 @@ class VideoDetailController extends GetxController
     }
     return '';
   }
-
-  // 亮度
-  double? brightness;
 
   int? _rotate = PlatformUtils.isDesktop ? 0 : null;
   int calcRotate(int value) => (_rotate! + value) % 360;

@@ -59,6 +59,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/services.dart'
     show DeviceOrientation, HapticFeedback, KeyDownEvent;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
+import 'package:Pilipili/services/android_player_brightness.dart';
 import 'package:Pilipili/services/playback_volume.dart';
 import 'package:get/get.dart';
 import 'package:hive_ce/hive.dart';
@@ -68,7 +69,6 @@ import 'package:media_kit_video/media_kit_video.dart';
 import 'package:native_device_orientation/native_device_orientation.dart';
 import 'package:nativeapi/nativeapi.dart' as nativeapi show Size, Rectangle;
 import 'package:path/path.dart' as path;
-import 'package:screen_brightness_platform_interface/screen_brightness_platform_interface.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:window_manager/window_manager.dart';
 
@@ -118,13 +118,11 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
     await setVolumeCapped(_videoPlayerController, value / 100);
   });
   RxDouble get volume => playbackVolume.volume;
-  final setSystemBrightness = Pref.setSystemBrightness;
-
-  final RxDouble brightness = (-1.0).obs;
+  final androidBrightness = Platform.isAndroid
+      ? AndroidPlayerBrightness(system: Pref.setSystemBrightness)
+      : null;
 
   final RxBool showControls = false.obs;
-
-  final RxBool showBrightnessStatus = false.obs;
 
   final RxBool longPressStatus = false.obs;
 
@@ -1680,6 +1678,7 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
 
     _playerCount = 0;
     volumeTimer?.cancel();
+    androidBrightness?.dispose();
     playbackVolume.dispose();
     if (removeSafeArea) {
       showSystemBar();
@@ -1867,11 +1866,9 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
 
       setPlayCallBack(null);
 
+      androidBrightness?.release();
       if (Platform.isAndroid && _playerCount <= 1) {
         _disableAutoEnterPip();
-        if (!setSystemBrightness) {
-          ScreenBrightnessPlatform.instance.resetApplicationScreenBrightness();
-        }
       }
 
       return;

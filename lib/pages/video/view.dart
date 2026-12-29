@@ -84,7 +84,6 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:screen_brightness_platform_interface/screen_brightness_platform_interface.dart';
 
 const _kIconShaows = [Shadow(blurRadius: 1.5, color: Colors.black)];
 
@@ -134,6 +133,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
       videoDetailController.plPlayerController.pipNoDanmaku;
 
   bool isShowing = true;
+  VoidCallback? _restoreBrightness;
 
   bool get isFullScreen =>
       videoDetailController.plPlayerController.isFullScreen.value;
@@ -384,17 +384,16 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
 
     removeObserverMobile(this);
 
-    if (Platform.isAndroid && !videoDetailController.setSystemBrightness) {
-      ScreenBrightnessPlatform.instance.resetApplicationScreenBrightness();
-    }
-
+    _restoreBrightness = videoDetailController
+        .plPlayerController
+        .androidBrightness
+        ?.suspend();
     introController.cancelTimer();
 
     videoDetailController
       ..videoState.value = false
       ..cancelBlockListener()
-      ..playerStatus = plPlayerController?.playerStatus
-      ..brightness = plPlayerController?.brightness.value;
+      ..playerStatus = plPlayerController?.playerStatus;
     if (plPlayerController != null) {
       videoDetailController.makeHeartBeat();
       plPlayerController!
@@ -427,23 +426,8 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
 
     introController.startTimer();
 
-    if (mounted &&
-        Platform.isAndroid &&
-        !videoDetailController.setSystemBrightness) {
-      if (videoDetailController.brightness != null) {
-        plPlayerController?.brightness.value =
-            videoDetailController.brightness!;
-        if (videoDetailController.brightness != -1.0) {
-          ScreenBrightnessPlatform.instance.setApplicationScreenBrightness(
-            videoDetailController.brightness!,
-          );
-        } else {
-          ScreenBrightnessPlatform.instance.resetApplicationScreenBrightness();
-        }
-      } else {
-        ScreenBrightnessPlatform.instance.resetApplicationScreenBrightness();
-      }
-    }
+    _restoreBrightness?.call();
+    _restoreBrightness = null;
 
     plPlayerController
       ?..addStatusLister(playerListener)

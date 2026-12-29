@@ -59,7 +59,6 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:piliplus_share/resize_image/image.dart';
-import 'package:screen_brightness_platform_interface/screen_brightness_platform_interface.dart';
 
 const baseWhite = Color(0xFFEEEEEE);
 
@@ -84,6 +83,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
   @override
   late final LiveRoomController liveController;
   late final PlPlayerController plPlayerController;
+  VoidCallback? _restoreBrightness;
   bool get isFullScreen => plPlayerController.isFullScreen.value;
   @override
   ThemeData get pageTheme => ThemeUtils.darkTheme;
@@ -148,6 +148,8 @@ class _LiveRoomPageState extends State<LiveRoomPage>
 
   @override
   void didPopNext() {
+    _restoreBrightness?.call();
+    _restoreBrightness = null;
     addObserverMobile(this);
     _onPopNext();
     super.didPopNext();
@@ -181,6 +183,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
 
   @override
   void didPushNext() {
+    _restoreBrightness = plPlayerController.androidBrightness?.suspend();
     removeObserverMobile(this);
     plPlayerController.removeStatusLister(playerListener);
     liveController
@@ -206,9 +209,6 @@ class _LiveRoomPageState extends State<LiveRoomPage>
   void dispose() {
     removeObserverMobile(this);
     videoPlayerServiceHandler?.onVideoDetailDispose(heroTag);
-    if (Platform.isAndroid && !plPlayerController.setSystemBrightness) {
-      ScreenBrightnessPlatform.instance.resetApplicationScreenBrightness();
-    }
     PlPlayerController.setPlayCallBack(null);
     plPlayerController
       ..removeStatusLister(playerListener)
